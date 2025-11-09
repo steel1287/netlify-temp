@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>五子棋 - 经典策略游戏</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preload" href="sounds/place.mp3" as="audio">
+    <link rel="preload" href="sounds/win.mp3" as="audio">
+</head>
+<body>
+    <div class="game-container">
+        <header class="game-header">
+            <h1>五子棋</h1>
+            <div class="game-info">
+                <div class="current-player">
+                    <span>当前回合：</span>
+                    <div class="player-indicator black">黑方</div>
+                </div>
+                <div class="game-status">游戏进行中</div>
+            </div>
+        </header>
+
+        <main class="game-main">
+            <div class="board-container">
+                <canvas id="chessboard" width="600" height="600"></canvas>
+                <div class="board-overlay" id="boardOverlay"></div>
+            </div>
+            
+            <div class="control-panel">
+                <div class="settings-section">
+                    <h3>游戏设置</h3>
+                    <div class="setting-group">
+                        <label for="boardSize">棋盘尺寸：</label>
+                        <select id="boardSize">
+                            <option value="15">15×15</option>
+                            <option value="19" selected>19×19</option>
+                        </select>
+                    </div>
+                    <div class="setting-group">
+                        <label>
+                            <input type="checkbox" id="enableSound" checked>
+                            启用音效
+                        </label>
+                    </div>
+                    <div class="setting-group">
+                        <label>
+                            <input type="checkbox" id="enableAnimations" checked>
+                            启用动画
+                        </label>
+                    </div>
+                </div>
+
+                <div class="actions-section">
+                    <h3>游戏控制</h3>
+                    <div class="button-group">
+                        <button id="newGame" class="btn btn-primary">开始新游戏</button>
+                        <button id="undo" class="btn btn-secondary" disabled>悔棋</button>
+                        <button id="pause" class="btn btn-secondary">暂停</button>
+                        <button id="saveGame" class="btn btn-outline">保存进度</button>
+                        <button id="loadGame" class="btn btn-outline">加载进度</button>
+                    </div>
+                </div>
+
+                <div class="history-section">
+                    <h3>落子记录</h3>
+                    <div class="move-history" id="moveHistory">
+                        <div class="history-empty">暂无落子记录</div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <div class="modal" id="gameModal">
+            <div class="modal-content">
+                <h2 id="modalTitle">游戏结果</h2>
+                <p id="modalMessage"></p>
+                <button id="modalConfirm" class="btn btn-primary">确定</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
